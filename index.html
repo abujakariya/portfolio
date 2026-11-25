@@ -3,102 +3,861 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>abujakariya.portfolio.gov.bd
-  </title>
+  <title>Md. Abu Jakariya</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="navbar">
-    <a class="logo" href="#home">My<span>Portfolio</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="assets/about.html" target="_blank">About</a>
-      <a href="assets/skills.html" target="_blank">Skills</a>
-      <a href="assets/project.html" target="_blank">Projects</a>
-      <a class="nav-contact" href="#contact">Contact</a>
-    </nav>
-  </header>
-<!-- header section -->
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-text">
-        <p class="eyebrow">HELLO, I'M</p>
-        <h1>Md. Abu Jakariya</h1>
-        <h2><span>MERN Full Stack Developer</span></h2>
-        <p class="intro">I’m learning web development and building clean, responsive websites with HTML and CSS. My next step is to grow into a full-stack MERN developer.</p>
-        <div class="hero-buttons">
-          <a class="button primary" href="#projects">My Work</a>
-          <a class="button secondary" href="#contact">Contact Me</a>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="top">
+  <a class="logo" href="#home">&lt;<span>Jakariya</span>/&gt;</a>
+  <nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#terminal-section">Terminal</a>
+    <a href="#mern-skills">Skills</a>
+    <a href="#certifications">Certificate</a>
+    <a class="nav-contact" href="#contact">Contact</a>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="Menu">&#9776;</div>
+</header>
+
+<!-- ============ HERO / WHOAMI ============ -->
+<main>
+<section id="home" class="hero-section">
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+  <div class="hero-inner">
+    <!-- PHOTO (Left) -->
+    <div class="photo-card" tabindex="0">
+      <div class="photo-frame">
+        <img src="assets/profile.jpg" alt="Portrait of Md. Abu Jakariya, IT Professional, MERN Stack Developer and Cyber Security Analyst" width="340" height="442">
+        <div class="photo-overlay"></div>
+        <div class="photo-scanlines"></div>
+      </div>
+      <div class="pc pc-tl"></div>
+      <div class="pc pc-tr"></div>
+      <div class="pc pc-bl"></div>
+      <div class="pc pc-br"></div>
+      <div class="photo-deco"></div>
+      <div class="photo-tag">IT Professional &amp; Cyber Security Analyst</div>
+    </div>
+
+    <!-- TEXT (Right) -->
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="he-location">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Dhaka, Bangladesh
+          <svg class="flag-bd" viewBox="0 0 50 30" aria-hidden="true" focusable="false"><rect width="50" height="30" fill="#006a4e"/><circle cx="22.5" cy="15" r="10" fill="#f42a41"/></svg>
+        </div>
+        <div class="he-typing">
+          <span class="he-prompt">&gt;</span> <span id="typewriter"></span><span class="typing-cursor"></span>
         </div>
       </div>
-      
-      <!-- card -->
-      <div class="hero-art" aria-label="Decorative coding illustration">
-        <div class="circle"></div>
-        <div class="code-card">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <p><span class="pink">const</span> developer = {</p>
-          <p class="indent">name: <span class="green">'Md, Abu Jakariya'</span>,</p>
-          <p class="indent">learning: <span class="green">'Full Stack Development'</span>,</p>
-          <p class="indent">goal: <span class="green">'MERN Stack'</span></p>
-          <p>};</p>
-          <p class="cursor-line"></p>
+
+      <h1 class="hero-name">
+        <span class="solid">Md. Abu</span>
+        <span class="outline">Jakariya</span>
+        <span class="hero-h1-role">SOC • CSP • CCSF • ACS • CSE • JCSA • OCFA • AICSF • CFTP • FCBC • CFAIT • DWMFA Certified</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        IT Professional with hands-on experience in <strong>IT Operations</strong>, <strong>MERN Stack Development</strong>, and <strong>Cyber Security</strong>. Focused on building secure web applications, penetration testing, OSINT, and digital forensics.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-n">3+ Years</div>
+          <div class="hstat-l">IT &amp; Tech Experience</div>
         </div>
-        <span class="float-tag tag-one"> HTML /</span>
-        <span class="float-tag tag-two"># CSS</span>
+        <div class="hstat">
+          <div class="hstat-n">9+</div>
+          <div class="hstat-l">Certifications</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">3</div>
+          <div class="hstat-l">Core Projects</div>
+        </div>
       </div>
-    </section>
 
-    <!-- Skills -->
-    <section class="section" id="skills">
-      <div class="section-heading">
-        <p class="eyebrow">WHAT I'M LEARNING</p>
-        <h2>My <span>Skills</span></h2>
+      <div class="hero-cta">
+        <a href="#contact" class="button primary">Get in touch &#8594;</a>
+        <a href="#projects" class="button secondary">See My Work</a>
+        <a href="#terminal-section" class="button btn-red">Open Terminal</a>
       </div>
-      <div class="skills-grid">
-        <article class="skill-card"><div class="skill-icon html-icon">5</div><h3>HTML5</h3><p>Page structure and semantic elements</p><div class="skill-track"><span style="width: 50%"></span></div></article>
-        <article class="skill-card"><div class="skill-icon css-icon">✳</div><h3>CSS3</h3><p>Layouts, colors, spacing and responsive design</p><div class="skill-track"><span style="width: 50%"></span></div></article>
-        <article class="skill-card"><div class="skill-icon js-icon">JS</div><h3>JavaScript</h3><p>Currently on my learning roadmap</p><div class="skill-track"><span style="width: 2%"></span></div></article>
-        <article class="skill-card"><div class="skill-icon react-icon">⚛</div><h3>React & MERN</h3><p>My future learning goal</p><div class="skill-track"><span style="width: 1%"></span></div></article>
-      </div>
-     
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="section projects" id="projects">
-      <div class="section-heading">
-        
-        <h2>My <span>Projects</span></h2>
+<!-- ============ TERMINAL (above About) ============ -->
+<section class="section terminal-section" id="terminal-section">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ./terminal.sh</p>
+    <h2>Interactive <span>Terminal</span></h2>
+    <p class="section-sub">Type <code>help</code> to see commands.</p>
+  </div>
+  <div class="terminal-wrapper">
+    <div class="terminal-topbar">
+      <div class="terminal-dots">
+        <span class="td-red"></span>
+        <span class="td-yellow"></span>
+        <span class="td-green"></span>
       </div>
-      <div class="project-grid">
-        <article class="project-card">
-          <div class="project-preview preview-one"><div class="mini-window"><span></span><span></span><span></span><div class="mini-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-button"></div></div></div>
-          <div class="project-content"><p class="project-type">HTML · CSS</p><h3>Personal Portfolio</h3><p>A responsive website to introduce myself, show my skills, and share my projects.</p><a href="#contact">Discuss a project ↗</a></div>
-        </article>
-        <article class="project-card">
-          <div class="project-preview preview-two"><div class="weather-card"><span>🌙</span><strong>28°</strong><small>Night</small>
-          <div><small>Location: Dhanmondi, Dhaka</small></div></div></div>
-          
-          <div class="project-content"><p class="project-type"><b>Simple</b></p><h3>Weather UI</h3><p>A simple weather app interface concept.</p><a href="#contact">Discuss a project ↗</a></div>
-        </article>
+      <div class="terminal-title">root@jakariya:~#</div>
+      <div class="terminal-menu"><span class="tm-live">&#9679;</span> LIVE</div>
+    </div>
+    <div class="terminal-body" id="terminalBody">
+      <div class="term-output" id="welcomeMsg">
+        <p class="term-welcome">[<span class="t-green">OK</span>] <span class="t-white">Md. Abu Jakariya</span> — Terminal Ready. Type <span class="t-yellow">'help'</span> for commands.</p>
       </div>
-    </section>
+    </div>
+    <div class="terminal-input-row">
+      <span class="t-prompt">root@jakariya</span><span class="t-sep">:</span><span class="t-path">~</span><span class="t-dollar">#</span>
+      <input type="text" id="termInput" class="term-input" placeholder="type a command (e.g. help, whoami, skills)..." autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+</section>
 
-    <!-- form -->
-     
-<section class="contact" id="contact"> <h2>Contact <span id="col">Me</span></h2> <p>Have a question or want to work together?</p> <form class="contact-form"> <input type="text" placeholder="Your Name" required> <input type="email" placeholder="Your Email" required> <input type="text" placeholder="Subject" required> <textarea placeholder="Your Message" rows="5" required></textarea> <button type="submit">Send Message</button> </form> </section>
-    <section class="section contact" id="contact">
-      <div class="contact-box">
-        <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
-        <h2>Let's work <span>together.</span></h2>
-        <p>I’m open to connecting with other learners and discussing web development projects.</p>
-        <a class="button primary" href="https://wa.me/8801773729997">WhatsApp me</a>
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; cat about.txt</p>
+    <h2>About <span>Me</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-mark">{ }</div>
+      <div class="about-info">
+        <h3>Md. Abu Jakariya</h3>
+        <p>I'm a motivated IT professional with a strong foundation in networking, cybersecurity, and MERN stack web development. Currently pursuing Diploma in Computer Science &amp; Technology at Institute of Information Technology, Bogura (8th Semester). Passionate about building secure, scalable web applications and protecting digital infrastructure.</p>
+        <p>I am passionate about bridging the gap between development and security, ensuring that applications are not only functional and scalable, but also secure and resilient against modern threats.</p>
+        <div class="about-meta">
+          <div class="meta-item"><span class="meta-label">&#128222; Phone</span><span>+880 1773-729997</span></div>
+          <div class="meta-item"><span class="meta-label">&#128231; Email</span><span>abujakariyacse@gmail.com</span></div>
+          <div class="meta-item"><span class="meta-label">&#128205; Present Address</span><span>Zigatola, Dhanmondi, Dhaka</span></div>
+          <div class="meta-item"><span class="meta-label">&#127968; Home Address</span><span>Naogaon Sadar, Naogaon</span></div>
+          <div class="meta-item"><span class="meta-label">&#127979; Education</span><span>Diploma in CST — Institute of Information Technology, Bogura (Semester 8th)</span></div>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <span class="stat-num">3+</span>
+        <span class="stat-label">Years Learning</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Certifications</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Specializations</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>© 2026 Md. Abu Jakariya</p>
-    <a href="#home">Back to top ↑</a>
-  </footer>
+<!-- ============ MERN SKILLS ============ -->
+<section class="section" id="mern-skills">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ls ./skills/mern</p>
+    <h2>MERN <span>Stack Skills</span></h2>
+    <p class="section-sub">Full-Stack Web Development expertise</p>
+  </div>
+  <div class="skills-filter">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="frontend">Frontend</button>
+    <button class="filter-btn" data-filter="backend">Backend</button>
+    <button class="filter-btn" data-filter="tools">Tools</button>
+  </div>
+  <div class="skills-grid mern-grid" id="mernSkillsGrid">
+    <article class="skill-card" data-category="frontend">
+      <div class="skill-icon html-icon">HTML</div>
+      <h3>HTML5</h3>
+      <p>Semantic markup, page structure, accessibility standards &amp; SEO best practices</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="80"></span></div>
+      </div>
+      <div class="skill-rating">8 / 10</div>
+    </article>
+    <article class="skill-card" data-category="frontend">
+      <div class="skill-icon css-icon">CSS</div>
+      <h3>CSS3</h3>
+      <p>Responsive layouts, Flexbox, Grid, animations, and modern styling techniques</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="80"></span></div>
+      </div>
+      <div class="skill-rating">8 / 10</div>
+    </article>
+    <article class="skill-card" data-category="frontend">
+      <div class="skill-icon js-icon">JS</div>
+      <h3>JavaScript</h3>
+      <p>DOM manipulation, ES6+, async programming, and interactive web functionality</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">70%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="70"></span></div>
+      </div>
+      <div class="skill-rating">7 / 10</div>
+    </article>
+    <article class="skill-card" data-category="frontend">
+      <div class="skill-icon react-icon">&#9883;</div>
+      <h3>React.js</h3>
+      <p>Component-based UI, hooks, state management &amp; single-page applications</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">50%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="50"></span></div>
+      </div>
+      <div class="skill-rating">5 / 10</div>
+    </article>
+    <article class="skill-card" data-category="backend">
+      <div class="skill-icon node-icon">Node</div>
+      <h3>Node.js</h3>
+      <p>Server-side JavaScript, RESTful APIs, middleware &amp; backend services</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">40%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="40"></span></div>
+      </div>
+      <div class="skill-rating">4 / 10</div>
+    </article>
+    <article class="skill-card" data-category="backend">
+      <div class="skill-icon express-icon">Expr</div>
+      <h3>Express.js</h3>
+      <p>Web application framework, routing, middleware &amp; API development</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">40%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="40"></span></div>
+      </div>
+      <div class="skill-rating">4 / 10</div>
+    </article>
+    <article class="skill-card" data-category="backend">
+      <div class="skill-icon mongo-icon">DB</div>
+      <h3>MongoDB</h3>
+      <p>NoSQL database design, CRUD operations, Mongoose ODM &amp; aggregation pipelines</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">40%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="40"></span></div>
+      </div>
+      <div class="skill-rating">4 / 10</div>
+    </article>
+    <article class="skill-card" data-category="tools">
+      <div class="skill-icon git-icon">Git</div>
+      <h3>Git / GitHub</h3>
+      <p>Version control, branching, pull requests, collaborative development workflows</p>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-label"><span>Proficiency</span><span class="skill-pct">60%</span></div>
+        <div class="skill-track"><span class="skill-fill" data-width="60"></span></div>
+      </div>
+      <div class="skill-rating">6 / 10</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CYBER SECURITY SKILLS ============ -->
+<section class="section cyber-section" id="cybersec-skills">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ls ./skills/cybersecurity</p>
+    <h2>Cyber <span>Security Skills</span></h2>
+    <p class="section-sub">Offensive &amp; Defensive Security expertise</p>
+  </div>
+  <div class="cyber-grid">
+    <div class="cyber-category">
+      <div class="cyber-cat-header">
+        <span class="cat-icon">&#128272;</span>
+        <h3>Network Security</h3>
+      </div>
+      <div class="cyber-skills-list">
+        <div class="cyber-skill-item">
+          <span class="cs-name">Network Scanning &amp; Enumeration</span>
+          <span class="cs-tool">Nmap, Netdiscover</span>
+          <div class="cs-bar"><span style="width:75%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Packet Analysis</span>
+          <span class="cs-tool">Wireshark, TCPdump</span>
+          <div class="cs-bar"><span style="width:70%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Firewall &amp; IDS/IPS</span>
+          <span class="cs-tool">UFW, Snort</span>
+          <div class="cs-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">VPN &amp; Network Protocols</span>
+          <span class="cs-tool">TCP/IP, DNS, DHCP, HTTP</span>
+          <div class="cs-bar"><span style="width:72%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cyber-category">
+      <div class="cyber-cat-header">
+        <span class="cat-icon">&#9881;</span>
+        <h3>Penetration Testing</h3>
+      </div>
+      <div class="cyber-skills-list">
+        <div class="cyber-skill-item">
+          <span class="cs-name">Vulnerability Assessment</span>
+          <span class="cs-tool">Nessus, OpenVAS</span>
+          <div class="cs-bar"><span style="width:68%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Exploitation Frameworks</span>
+          <span class="cs-tool">Metasploit</span>
+          <div class="cs-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Web Application Testing</span>
+          <span class="cs-tool">Burp Suite, OWASP ZAP</span>
+          <div class="cs-bar"><span style="width:70%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Password Attacks</span>
+          <span class="cs-tool">Hydra, John, Hashcat</span>
+          <div class="cs-bar"><span style="width:65%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cyber-category">
+      <div class="cyber-cat-header">
+        <span class="cat-icon">&#128269;</span>
+        <h3>Cyber Crime &amp; Investigation</h3>
+      </div>
+      <div class="cyber-skills-list">
+        <div class="cyber-skill-item">
+          <span class="cs-name">Cyber Crime Investigation</span>
+          <span class="cs-tool">Digital Evidence Collection</span>
+          <div class="cs-bar"><span style="width:68%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">OSINT</span>
+          <span class="cs-tool">Maltego, theHarvester, Shodan</span>
+          <div class="cs-bar"><span style="width:72%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Digital Forensics</span>
+          <span class="cs-tool">Autopsy, FTK Imager, Volatility</span>
+          <div class="cs-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Kali Linux &amp; OS</span>
+          <span class="cs-tool">Primary Pen-Test OS</span>
+          <div class="cs-bar"><span style="width:80%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cyber-category">
+      <div class="cyber-cat-header">
+        <span class="cat-icon">&#128202;</span>
+        <h3>SOC &amp; Monitoring</h3>
+      </div>
+      <div class="cyber-skills-list">
+        <div class="cyber-skill-item">
+          <span class="cs-name">SIEM &amp; Log Analysis</span>
+          <span class="cs-tool">Splunk, ELK Stack</span>
+          <div class="cs-bar"><span style="width:60%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Incident Response</span>
+          <span class="cs-tool">Forensic Analysis</span>
+          <div class="cs-bar"><span style="width:62%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">Cryptography</span>
+          <span class="cs-tool">SSL/TLS, AES, RSA</span>
+          <div class="cs-bar"><span style="width:65%"></span></div>
+        </div>
+        <div class="cyber-skill-item">
+          <span class="cs-name">CTF &amp; Lab Practice</span>
+          <span class="cs-tool">TryHackMe, HackTheBox</span>
+          <div class="cs-bar"><span style="width:70%"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IT SKILLS ============ -->
+<section class="section" id="it-skills">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ls ./skills/it</p>
+    <h2>IT &amp; <span>Computer Skills</span></h2>
+    <p class="section-sub">Core IT infrastructure and system administration expertise</p>
+  </div>
+  <div class="it-grid">
+    <div class="it-card">
+      <div class="it-icon">&#128421;</div>
+      <h3>Hardware &amp; Troubleshooting</h3>
+      <ul>
+        <li>PC Assembly &amp; Repair</li>
+        <li>Hardware Diagnosis</li>
+        <li>Peripheral Configuration</li>
+        <li>BIOS/UEFI Management</li>
+      </ul>
+      <div class="it-bar"><span style="width:80%"></span></div>
+      <span class="it-pct">80%</span>
+    </div>
+    <div class="it-card">
+      <div class="it-icon">&#127760;</div>
+      <h3>Networking</h3>
+      <ul>
+        <li>Router &amp; Switch Config (Cisco)</li>
+        <li>VLAN, IP Subnetting</li>
+        <li>DNS, DHCP, FTP, HTTP</li>
+        <li>Network Troubleshooting</li>
+      </ul>
+      <div class="it-bar"><span style="width:75%"></span></div>
+      <span class="it-pct">75%</span>
+    </div>
+    <div class="it-card">
+      <div class="it-icon">&#9729;</div>
+      <h3>Cloud &amp; Virtualization</h3>
+      <ul>
+        <li>VMware &amp; VirtualBox</li>
+        <li>AWS Fundamentals</li>
+        <li>Google Cloud Basics</li>
+        <li>Docker Containers</li>
+      </ul>
+      <div class="it-bar"><span style="width:60%"></span></div>
+      <span class="it-pct">60%</span>
+    </div>
+    <div class="it-card">
+      <div class="it-icon">&#128196;</div>
+      <h3>Microsoft Office Suite</h3>
+      <ul>
+        <li>MS Word (Advanced)</li>
+        <li>MS Excel (Intermediate)</li>
+        <li>MS PowerPoint</li>
+        <li>Google Workspace</li>
+      </ul>
+      <div class="it-bar"><span style="width:85%"></span></div>
+      <span class="it-pct">85%</span>
+    </div>
+    <div class="it-card">
+      <div class="it-icon">&#128272;</div>
+      <h3>System Administration</h3>
+      <ul>
+        <li>Windows Server Admin</li>
+        <li>Active Directory</li>
+        <li>Linux Server Management</li>
+        <li>Bash &amp; PowerShell Scripting</li>
+      </ul>
+      <div class="it-bar"><span style="width:70%"></span></div>
+      <span class="it-pct">70%</span>
+    </div>
+    <div class="it-card">
+      <div class="it-icon">&#128190;</div>
+      <h3>Programming</h3>
+      <ul>
+        <li>Python</li>
+        <li>Java</li>
+        <li>JavaScript</li>
+        <li>C</li>
+      </ul>
+      <div class="it-bar"><span style="width:65%"></span></div>
+      <span class="it-pct">65%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE & TRAINING ============ -->
+<section class="section" id="experience">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; cat experience.log</p>
+    <h2>Work <span>Experience</span> &amp; Training</h2>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <h3>MERN Full Stack Development (Training)</h3>
+            <p class="company">&#127970; PeopleNTech Limited · Panthapath, Dhaka</p>
+          </div>
+          <span class="timeline-date">1 Oct 2026 – Present</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Ongoing professional training in MERN Full Stack Web Development</li>
+          <li>Topics: HTML5, CSS3, Bootstrap, JavaScript, React.js, Express.js, Node.js, MongoDB</li>
+          <li>Building full-stack web applications and RESTful APIs</li>
+        </ul>
+        <div class="timeline-tags">
+          <span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>JavaScript</span><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <h3>Internship (IT Support &amp; Operations)</h3>
+            <p class="company">&#127970; PeopleNTech Limited</p>
+          </div>
+          <span class="timeline-date">Jul 2026 – Oct 2026</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Provided technical support and troubleshooting for hardware and software issues</li>
+          <li>Maintained computer systems, configured networks, and installed OS &amp; applications</li>
+          <li>Ensured smooth IT operations across Windows and Linux environments with user support</li>
+        </ul>
+        <div class="timeline-tags">
+          <span>IT Support</span><span>Networking</span><span>Windows &amp; Linux</span><span>Troubleshooting</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <h3>Founder &amp; Director</h3>
+            <p class="company">&#128737; Cyber Surveillance Intelligence</p>
+          </div>
+          <span class="timeline-date">Jun 2026 – Present</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Oversee overall operations and strategic management of the organization</li>
+          <li>Lead cyber operations, cyber surveillance, intelligence activities, and special crime-related investigations</li>
+          <li>Supervise administrative functions, operational security, team coordination, and financial management</li>
+        </ul>
+        <div class="timeline-tags">
+          <span>Cyber Operations</span><span>OSINT</span><span>Intelligence</span><span>Leadership</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <h3>Cyber Crime Investigator</h3>
+            <p class="company">&#128269; Error Bit</p>
+          </div>
+          <span class="timeline-date">06/07/2025 – 03/03/2026</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Worked on penetration testing, web security, and cyber threats analysis</li>
+          <li>Contributed to vulnerability assessment, security monitoring, and front-end web security</li>
+          <li>Assisted in delivering secure, reliable, and efficient digital solutions for clients</li>
+        </ul>
+        <div class="timeline-tags">
+          <span>Penetration Testing</span><span>Web Security</span><span>Threat Analysis</span><span>Cyber Crime Investigation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-content">
+        <div class="timeline-header">
+          <div>
+            <h3>3 Days Training on Cyber Security Essentials</h3>
+            <p class="company">&#127970; National Cyber Security Agency (NCSA) · ICT Bhaban, Dhaka</p>
+          </div>
+          <span class="timeline-date">2025 (3 Days)</span>
+        </div>
+        <ul class="timeline-list">
+          <li>Completed intensive hands-on training on Cyber Security essentials at ICT Bhaban, Dhaka</li>
+          <li>Covered foundational threat defense, safe computing, and cybersecurity awareness</li>
+        </ul>
+        <div class="timeline-tags">
+          <span>Cyber Security</span><span>NCSA</span><span>ICT Bhaban</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS & TRAINING ============ -->
+<section class="section" id="certifications">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ls ./certs</p>
+    <h2>Professional <span>Certifications</span></h2>
+    <p class="section-sub">Click any certificate to view full size</p>
+  </div>
+  <div class="cert-gallery">
+
+    <div class="cert-img-card cert-cyber" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/cybersecurity_fundamentals_associate.png" alt="OPSWAT Cyber Security Fundamentals Associate" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Cyber Security</span>
+        <h3>Cyber Security Fundamentals Associate</h3>
+        <p>OPSWAT Academy · 2026-11-05 - 2026-11-12</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-cyber" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/JuniorCybersecurityAnalystUpdate20261112-20-ak2hm6.png" alt="Junior Cybersecurity Analyst Career Path" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Cyber Security</span>
+        <h3>Junior Cybersecurity Analyst Career Path</h3>
+        <p>Cisco Networking Academy · 2026-11-02 - 2026-11-12</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-cyber" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate.png" alt="Cybersecurity Foundation Training Program" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Cyber Security</span>
+        <h3>Cybersecurity Foundation Training Program</h3>
+        <p>National Cyber Security Agency (NCSA) · 2026-10-15 - 2026-11-14</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-cyber" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate_for_Advanced Cyber Security (1).png" alt="Advanced Cyber Security" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Cyber Security</span>
+        <h3>Advanced Cyber Security</h3>
+        <p>National Cyber Security Agency (NCSA) · 2025-11-06 - 2025-12-06</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-cyber" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate_for_AI and Cyber Security Fundamentals.png" alt="AI and Cyber Security Fundamentals" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">AI &amp; Cyber Security</span>
+        <h3>AI and Cyber Security Fundamentals</h3>
+        <p>National Cyber Security Agency (NCSA) · 2025-10-06 - 2025-12-06</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-network" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate_for_Computer Fundamentals & Use of AI Tools _ Batch-50.png" alt="Computer Fundamentals & Use of AI Tools | Batch-50" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">IT &amp; AI Tools</span>
+        <h3>Computer Fundamentals &amp; Use of AI Tools | Batch-50</h3>
+        <p>National Cyber Security Agency (NCSA) · 2026-03-25 - 2026-04-26</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-network" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/foundational_course_batch10.png" alt="Foundational Course (Basic Computer & ICT) - BATCH 10" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Basic Computer &amp; ICT</span>
+        <h3>Foundational Course (Basic Computer &amp; ICT) - BATCH 10</h3>
+        <p>National Cyber Security Agency (NCSA) · 2026-02-01 - 2026-03-01</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-web" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate_for_AI Applications and Digital Fact Checking for Government Officials _ Batch-85.png" alt="AI Applications and Digital Fact Checking | Batch-85" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">AI &amp; Fact Checking</span>
+        <h3>AI Applications &amp; Digital Fact Checking | Batch-85</h3>
+        <p>National Cyber Security Agency (NCSA)</p>
+      </div>
+    </div>
+
+    <div class="cert-img-card cert-cloud" onclick="openCertModal(this)">
+      <div class="cert-thumb">
+        <img src="assets/certificates/certificate_for_Digital Marketing with facebook and google Ads, EGE-DSTS Batch-03.png" alt="Digital Marketing with Facebook and Google Ads" loading="lazy">
+        <span class="cert-zoom">&#128269; View</span>
+      </div>
+      <div class="cert-body">
+        <span class="cert-tag">Digital Marketing</span>
+        <h3>Digital Marketing with Facebook &amp; Google Ads (EGE-DSTS Batch-03)</h3>
+        <p>ICT Division / EDGE</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Certificate Lightbox Modal -->
+<div class="cert-modal" id="certModal" onclick="closeCertModal()">
+  <div class="cert-modal-inner" onclick="event.stopPropagation()">
+    <button class="cert-modal-close" onclick="closeCertModal()" aria-label="Close">&times;</button>
+    <img id="certModalImg" src="" alt="Certificate Preview">
+    <p id="certModalCaption"></p>
+  </div>
+</div>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section projects" id="projects">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ls ./projects</p>
+    <h2>Core <span>Projects</span></h2>
+  </div>
+  <div class="project-grid">
+    <article class="project-card">
+      <div class="project-preview preview-one">
+        <div class="mini-window">
+          <span></span><span></span><span></span>
+          <div class="mini-title"></div>
+          <div class="mini-line"></div>
+          <div class="mini-line short"></div>
+          <div class="mini-button"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <p class="project-type">2026 – Present · HTML · CSS · JS</p>
+        <h3>My Portfolio (Personal)</h3>
+        <p>A professional responsive portfolio website with Linux terminal emulator, skill filtering, and dark tech aesthetic.</p>
+        <div class="proj-tags"><span>HTML</span><span>CSS</span><span>JS</span></div>
+        <a href="https://abujakariya.github.io/portfolio/" target="_blank" rel="noopener">Visit Live ↗</a>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-preview preview-three">
+        <div class="terminal-mini">
+          <div class="tm-bar"><i></i><i></i><i></i></div>
+          <p><span class="tm-green">root@csi</span>:<span class="tm-blue">~</span>&#36; ./osint-recon.sh</p>
+          <p class="tm-out">Cyber Surveillance Intelligence</p>
+          <p class="tm-out">[+] OSINT &amp; Threat Monitoring</p>
+          <p class="tm-out">[+] Special Crime Investigation</p>
+          <p class="tm-out">[+] Status: Active</p>
+        </div>
+      </div>
+      <div class="project-content">
+        <p class="project-type">2026 – Present · Cyber Security · OSINT</p>
+        <h3>Cyber Surveillance Intelligence</h3>
+        <p>Official platform for Cyber Surveillance Intelligence focusing on cyber operations, surveillance, and digital investigations.</p>
+        <div class="proj-tags"><span>CyberSec</span><span>OSINT</span><span>Web</span></div>
+        <a href="https://abujakariya.github.io/csi/" target="_blank" rel="noopener">Visit Live ↗</a>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-preview preview-two">
+        <div class="weather-card">
+          <span>&#128737;</span>
+          <strong>Error Bit</strong>
+          <small>errorbit.net</small>
+          <div><small>Web Security &amp; Front-end Design</small></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <p class="project-type">2025 – 2026 · Web Security · Front-end</p>
+        <h3>Error Bit</h3>
+        <p>Worked on front-end design and web security for Error Bit, a cybersecurity, software development, and IT solutions company.</p>
+        <div class="proj-tags"><span>Front-End</span><span>Web Security</span><span>Pentest</span></div>
+        <a href="https://errorbit.net" target="_blank" rel="noopener">Visit Website ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact-section" id="contact">
+  <div class="section-heading">
+    <p class="eyebrow">&#36; ping jakariya</p>
+    <h2>Contact <span>Me</span></h2>
+  </div>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>Let's Connect</h3>
+      <p>Open to IT roles, MERN projects, and Cyber Security opportunities. Let's build something great together.</p>
+      <div class="contact-items">
+        <a class="contact-item" href="tel:+8801773729997">
+          <span class="ci-icon">&#128222;</span>
+          <div><strong>Phone</strong><span>+880 1773-729997</span></div>
+        </a>
+        <a class="contact-item" href="mailto:abujakariyacse@gmail.com">
+          <span class="ci-icon">&#9993;</span>
+          <div><strong>Email</strong><span>abujakariyacse@gmail.com</span></div>
+        </a>
+        <div class="contact-item">
+          <span class="ci-icon">&#128205;</span>
+          <div><strong>Present Address</strong><span>Zigatola, Dhanmondi, Dhaka</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">&#127968;</span>
+          <div><strong>Home Address</strong><span>Naogaon Sadar, Naogaon</span></div>
+        </div>
+        <a class="contact-item" href="https://www.linkedin.com/in/abujakariya/" target="_blank" rel="noopener">
+          <span class="ci-icon">&#128100;</span>
+          <div><strong>LinkedIn</strong><span>linkedin.com/in/abujakariya</span></div>
+        </a>
+        <a class="contact-item" href="https://github.com/abujakariya" target="_blank" rel="noopener">
+          <span class="ci-icon">&#128187;</span>
+          <div><strong>GitHub</strong><span>github.com/abujakariya</span></div>
+        </a>
+        <a class="contact-item" href="https://wa.me/8801773729997" target="_blank" rel="noopener">
+          <span class="ci-icon">&#128172;</span>
+          <div><strong>WhatsApp</strong><span>Message me directly</span></div>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com" required>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="Project Discussion / Job Opportunity" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+      </div>
+      <button type="submit" class="button primary btn-full">Send Message &#10148;</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-brand">&lt;<span>Jakariya</span>/&gt;</p>
+    <p class="footer-copy">© 2026 Md. Abu Jakariya. All Rights Reserved.</p>
+    <a href="#home" class="footer-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="terminal.js"></script>
+<script src="main.js"></script>
 </body>
 </html>
