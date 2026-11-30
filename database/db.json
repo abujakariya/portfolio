@@ -1,0 +1,56 @@
+{
+  "profile": {
+    "name": "Md. Abu Jakariya",
+    "title": "IT Professional | Frontend Developer | MERN Stack | Cyber Security Analyst",
+    "phone": "+880 1773-729997",
+    "email": "abujakariyacse@gmail.com",
+    "presentAddress": "Zigatola, Dhanmondi, Dhaka",
+    "homeAddress": "Naogaon Sadar, Naogaon",
+    "education": "Diploma in Computer Science & Technology — Institute of Information Technology, Bogura (8th Semester)",
+    "github": "https://github.com/abujakariya",
+    "linkedin": "https://www.linkedin.com/in/abujakariya/"
+  },
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "My Portfolio (Personal)",
+      "period": "2026 – Present",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JS"
+      ],
+      "description": "A professional responsive portfolio website with Linux terminal emulator, skill filtering, and dark sky-blue tech aesthetic.",
+      "url": "https://abujakariya.github.io/portfolio/"
+    },
+    {
+      "id": "proj-2",
+      "title": "Cyber Surveillance Intelligence",
+      "period": "2026 – Present",
+      "stack": [
+        "CyberSec",
+        "OSINT",
+        "Web"
+      ],
+      "description": "Official platform for Cyber Surveillance Intelligence focusing on cyber operations, surveillance, and digital investigations.",
+      "url": "https://abujakariya.github.io/csi/"
+    },
+    {
+      "id": "proj-3",
+      "title": "Error Bit",
+      "period": "2025 – 2026",
+      "stack": [
+        "Front-End",
+        "Web Security",
+        "Pentest"
+      ],
+      "description": "Worked on front-end design and web security for Error Bit, a cybersecurity, software development, and IT solutions company.",
+      "url": "https://errorbit.net"
+    }
+  ],
+  "messages": [],
+  "analytics": {
+    "views": 5,
+    "lastVisited": "2026-11-30T07:13:55.190Z"
+  }
+}

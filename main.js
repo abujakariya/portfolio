@@ -141,21 +141,53 @@ const navObs = new IntersectionObserver((entries) => {
 }, { rootMargin: '-40% 0px -40% 0px' });
 sections.forEach(s => navObs.observe(s));
 
-// ---- CONTACT FORM ----
+// ---- BACKEND API INTEGRATION ----
+const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000' : '';
+
+// Track visitor count when backend is running
+fetch(`${API_BASE}/api/analytics/visit`, { method: 'POST' }).catch(() => {});
+
+// ---- CONTACT FORM (Saves to Backend DB, with offline localStorage fallback) ----
 const form = document.getElementById('contactForm');
 if (form) {
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
     const orig = btn.textContent;
-    btn.textContent = '✔ Message Sent!';
-    btn.style.background = '#38bdf8';
+    const inputs = form.querySelectorAll('input, textarea');
+    const payload = {
+      name: inputs[0].value.trim(),
+      email: inputs[1].value.trim(),
+      subject: inputs[2].value.trim(),
+      message: inputs[3].value.trim()
+    };
+
+    btn.textContent = 'Sending...';
     btn.disabled = true;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Server error');
+      btn.textContent = '✔ Saved to Database!';
+      btn.style.background = '#38bdf8';
+      form.reset();
+    } catch {
+      const saved = JSON.parse(localStorage.getItem('portfolio_messages') || '[]');
+      saved.unshift({ ...payload, createdAt: new Date().toISOString() });
+      localStorage.setItem('portfolio_messages', JSON.stringify(saved));
+      btn.textContent = '✔ Message Saved!';
+      btn.style.background = '#38bdf8';
+      form.reset();
+    }
+
     setTimeout(() => {
       btn.textContent = orig;
       btn.style.background = '';
       btn.disabled = false;
-      form.reset();
     }, 3000);
   });
 }

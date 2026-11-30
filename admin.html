@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Md. Abu Jakariya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Poppins:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050b1a; --panel: #0d1c3d; --panel2: #142854;
+      --accent: #38bdf8; --accent2: #0ea5e9; --text: #ffffff; --muted: #b8cde8;
+      --border: rgba(56,189,248,0.22); --mono: 'Fira Code', monospace; --heading: 'Poppins', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 32px 20px; }
+    .container { max-width: 1100px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .logo { font-family: var(--mono); font-size: 1.2rem; font-weight: 700; }
+    .logo span { color: var(--accent); }
+    .btn { padding: 9px 18px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 600; cursor: pointer; text-decoration: none; font-size: .85rem; transition: all .2s; }
+    .btn:hover { border-color: var(--accent); background: var(--panel2); }
+    .btn-primary { background: var(--accent); color: #050b1a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-danger { border-color: rgba(239,68,68,.5); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239,68,68,.2); }
+
+    .login-box { max-width: 420px; margin: 80px auto; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 32px; text-align: center; }
+    .login-box h2 { font-family: var(--heading); margin-bottom: 8px; }
+    .login-box p { color: var(--muted); font-size: .88rem; margin-bottom: 20px; }
+    .input { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); font-family: var(--mono); margin-bottom: 14px; outline: none; }
+    .input:focus { border-color: var(--accent); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .stat-v { font-family: var(--heading); font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-k { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    .section-title { font-family: var(--heading); font-size: 1.25rem; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+    .msg-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+    .msg-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .msg-card.unread { border-left: 4px solid var(--accent); }
+    .msg-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .msg-meta { font-family: var(--mono); font-size: .78rem; color: var(--accent); }
+    .msg-body { color: var(--muted); font-size: .92rem; line-height: 1.6; margin-bottom: 14px; }
+    .msg-actions { display: flex; gap: 10px; }
+    .empty { color: var(--muted); font-family: var(--mono); font-size: .88rem; padding: 24px; text-align: center; background: var(--panel); border-radius: 10px; border: 1px dashed var(--border); }
+    @media (max-width: 750px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">&lt;<span>Jakariya</span>/&gt; Admin Panel</div>
+      <div style="display:flex;gap:10px;">
+        <a href="index.html" class="btn">← Portfolio</a>
+        <button id="logoutBtn" class="btn btn-danger" style="display:none;" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div id="loginView" class="login-box">
+      <h2>Admin Access</h2>
+      <p>Enter your admin key to manage messages &amp; database</p>
+      <input type="password" id="adminKeyInput" class="input" placeholder="Admin Key..." onkeydown="if(event.key==='Enter') login()">
+      <button class="btn btn-primary" style="width:100%;" onclick="login()">Unlock Dashboard</button>
+      <p id="loginErr" style="color:#fca5a5;margin-top:12px;font-size:.82rem;"></p>
+    </div>
+
+    <div id="dashView" style="display:none;">
+      <div class="stats-row">
+        <div class="stat"><div class="stat-v" id="stViews">0</div><div class="stat-k">Total Page Views</div></div>
+        <div class="stat"><div class="stat-v" id="stMsgs">0</div><div class="stat-k">Total Messages</div></div>
+        <div class="stat"><div class="stat-v" id="stUnread">0</div><div class="stat-k">Unread Messages</div></div>
+        <div class="stat"><div class="stat-v" id="stProjs">0</div><div class="stat-k">Projects in DB</div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Inbox Messages</span>
+        <button class="btn" onclick="loadDashboard()">↻ Refresh</button>
+      </div>
+      <div id="msgList" class="msg-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const API = window.location.protocol === 'file:' ? 'http://localhost:5000' : '';
+    let adminKey = sessionStorage.getItem('jakariya_admin_key') || '';
+
+    if (adminKey) loadDashboard();
+
+    async function login() {
+      const val = document.getElementById('adminKeyInput').value.trim();
+      if (!val) return;
+      adminKey = val;
+      const ok = await loadDashboard();
+      if (ok) {
+        sessionStorage.setItem('jakariya_admin_key', adminKey);
+      } else {
+        document.getElementById('loginErr').textContent = 'Invalid admin key or server offline.';
+        adminKey = '';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('jakariya_admin_key');
+      adminKey = '';
+      document.getElementById('dashView').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('loginView').style.display = 'block';
+    }
+
+    async function loadDashboard() {
+      try {
+        const [msgRes, portRes] = await Promise.all([
+          fetch(`${API}/api/messages`, { headers: { 'x-admin-key': adminKey } }),
+          fetch(`${API}/api/portfolio`)
+        ]);
+        if (!msgRes.ok) return false;
+        const msgData = await msgRes.json();
+        const portData = await portRes.json();
+
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('dashView').style.display = 'block';
+        document.getElementById('logoutBtn').style.display = 'inline-block';
+
+        const msgs = msgData.messages || [];
+        document.getElementById('stViews').textContent = portData.analytics?.views ?? 0;
+        document.getElementById('stMsgs').textContent = msgs.length;
+        document.getElementById('stUnread').textContent = msgs.filter(m => !m.read).length;
+        document.getElementById('stProjs').textContent = (portData.projects || []).length;
+
+        const list = document.getElementById('msgList');
+        if (!msgs.length) {
+          list.innerHTML = '<div class="empty">No contact messages in database yet.</div>';
+          return true;
+        }
+        list.innerHTML = msgs.map(m => `
+          <div class="msg-card ${m.read ? '' : 'unread'}">
+            <div class="msg-head">
+              <div>
+                <strong>${esc(m.subject)}</strong>
+                <div class="msg-meta">${esc(m.name)} &lt;${esc(m.email)}&gt;</div>
+              </div>
+              <div class="msg-meta">${new Date(m.createdAt).toLocaleString()}</div>
+            </div>
+            <div class="msg-body">${esc(m.message)}</div>
+            <div class="msg-actions">
+              ${!m.read ? `<button class="btn btn-primary" onclick="markRead('${m.id}')">Mark Read</button>` : '<span class="msg-meta">✔ Read</span>'}
+              <button class="btn btn-danger" onclick="delMsg('${m.id}')">Delete</button>
+            </div>
+          </div>
+        `).join('');
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function markRead(id) {
+      await fetch(`${API}/api/messages/${id}/read`, { method: 'PATCH', headers: { 'x-admin-key': adminKey } });
+      loadDashboard();
+    }
+
+    async function delMsg(id) {
+      await fetch(`${API}/api/messages/${id}`, { method: 'DELETE', headers: { 'x-admin-key': adminKey } });
+      loadDashboard();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  </script>
+</body>
+</html>

@@ -118,6 +118,12 @@ const data = {
     { name: "AI and Cyber Security Fundamentals",                org: "National Cyber Security Agency (NCSA)", year: "2025-10-06 - 2025-12-06", tag: "AI & Sec" },
     { name: "AI Applications & Digital Fact Checking | Batch-85",org: "National Cyber Security Agency (NCSA)", year: "Completed",               tag: "AI & Fact" },
     { name: "Digital Marketing (FB & Google Ads) | Batch-03",    org: "ICT Division / EDGE",                   year: "Completed",               tag: "Marketing" },
+    { name: "Intro to CISSP Security Assessment & Operations",   org: "Simplilearn SkillUP",                   year: "2026-11-30",              tag: "CyberSec" },
+    { name: "Introduction to Kali Linux Basics",                 org: "Simplilearn SkillUP",                   year: "2026-11-30",              tag: "CyberSec" },
+    { name: "Intro to Project Management with ClickUp",          org: "Coursera",                              year: "2026-11-29",              tag: "Mgmt" },
+    { name: "3 Days Training on Cyber Security Essentials",      org: "National Cyber Security Agency (NCSA)", year: "2025-11-20",              tag: "CyberSec" },
+    { name: "Python Programming",                                org: "National Cyber Security Agency (NCSA)", year: "2026-02-06",              tag: "Python" },
+    { name: "Introduction to Cybersecurity",                     org: "Cisco Networking Academy",              year: "2026-11-12",              tag: "CyberSec" },
   ]
 };
 

@@ -1,0 +1,192 @@
+// ============================================================
+//  JAKARIYA PORTFOLIO — NODE.JS / EXPRESS BACKEND SERVER
+// ============================================================
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+const ADMIN_KEY = process.env.ADMIN_KEY || 'cyberjk';
+const DB_PATH = path.join(__dirname, 'database', 'db.json');
+
+app.use(cors());
+app.use(express.json());
+app.use(express.static(__dirname));
+
+// ---- Optional MongoDB Connection ----
+let useMongo = false;
+let MessageModel = null;
+
+if (process.env.MONGODB_URI) {
+  const mongoose = require('mongoose');
+  mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => {
+      useMongo = true;
+      const msgSchema = new mongoose.Schema({
+        name: { type: String, required: true },
+        email: { type: String, required: true },
+        subject: { type: String, required: true },
+        message: { type: String, required: true },
+        read: { type: Boolean, default: false },
+        createdAt: { type: Date, default: Date.now }
+      });
+      MessageModel = mongoose.model('Message', msgSchema);
+      console.log('[DB] Connected to MongoDB');
+    })
+    .catch((err) => {
+      console.warn('[DB] MongoDB failed, falling back to local JSON DB:', err.message);
+    });
+}
+
+// ---- Local JSON DB Helpers ----
+function readDB() {
+  if (!fs.existsSync(DB_PATH)) {
+    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+    fs.writeFileSync(DB_PATH, JSON.stringify({ profile: {}, projects: [], messages: [], analytics: { views: 0 } }, null, 2));
+  }
+  return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
+}
+
+function writeDB(data) {
+  fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
+}
+
+function requireAdmin(req, res, next) {
+  const key = req.headers['x-admin-key'] || req.query.key;
+  if (key !== ADMIN_KEY) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: Invalid admin key' });
+  }
+  next();
+}
+
+// ---- ROUTES ----
+app.get('/api/health', (req, res) => {
+  res.json({
+    success: true,
+    status: 'online',
+    database: useMongo ? 'MongoDB' : 'Local JSON (database/db.json)',
+    timestamp: new Date().toISOString()
+  });
+});
+
+app.get('/api/portfolio', (req, res) => {
+  const db = readDB();
+  res.json({
+    success: true,
+    profile: db.profile,
+    projects: db.projects,
+    analytics: db.analytics
+  });
+});
+
+// Track visitor
+app.post('/api/analytics/visit', (req, res) => {
+  const db = readDB();
+  db.analytics.views = (db.analytics.views || 0) + 1;
+  db.analytics.lastVisited = new Date().toISOString();
+  writeDB(db);
+  res.json({ success: true, views: db.analytics.views });
+});
+
+// Contact form submission
+app.post('/api/contact', async (req, res) => {
+  const { name, email, subject, message } = req.body || {};
+  if (!name || !email || !subject || !message) {
+    return res.status(400).json({ success: false, error: 'All fields (name, email, subject, message) are required.' });
+  }
+
+  const newMsg = {
+    id: 'msg-' + Date.now(),
+    name: String(name).trim(),
+    email: String(email).trim(),
+    subject: String(subject).trim(),
+    message: String(message).trim(),
+    read: false,
+    createdAt: new Date().toISOString()
+  };
+
+  if (useMongo && MessageModel) {
+    const saved = await MessageModel.create(newMsg);
+    return res.status(201).json({ success: true, message: 'Message saved to MongoDB!', data: saved });
+  }
+
+  const db = readDB();
+  db.messages.unshift(newMsg);
+  writeDB(db);
+  res.status(201).json({ success: true, message: 'Message saved to database!', data: newMsg });
+});
+
+// Admin: Get all messages
+app.get('/api/messages', requireAdmin, async (req, res) => {
+  if (useMongo && MessageModel) {
+    const msgs = await MessageModel.find().sort({ createdAt: -1 });
+    return res.json({ success: true, messages: msgs });
+  }
+  const db = readDB();
+  res.json({ success: true, messages: db.messages || [], analytics: db.analytics });
+});
+
+// Admin: Mark message as read
+app.patch('/api/messages/:id/read', requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  if (useMongo && MessageModel) {
+    await MessageModel.findByIdAndUpdate(id, { read: true });
+    return res.json({ success: true });
+  }
+  const db = readDB();
+  const msg = db.messages.find((m) => m.id === id);
+  if (!msg) return res.status(404).json({ success: false, error: 'Message not found' });
+  msg.read = true;
+  writeDB(db);
+  res.json({ success: true, data: msg });
+});
+
+// Admin: Delete message
+app.delete('/api/messages/:id', requireAdmin, async (req, res) => {
+  const { id } = req.params;
+  if (useMongo && MessageModel) {
+    await MessageModel.findByIdAndDelete(id);
+    return res.json({ success: true });
+  }
+  const db = readDB();
+  db.messages = db.messages.filter((m) => m.id !== id);
+  writeDB(db);
+  res.json({ success: true });
+});
+
+// Admin: Add project
+app.post('/api/projects', requireAdmin, (req, res) => {
+  const { title, period, stack, description, url } = req.body || {};
+  if (!title || !description) {
+    return res.status(400).json({ success: false, error: 'Title and description are required.' });
+  }
+  const db = readDB();
+  const proj = {
+    id: 'proj-' + Date.now(),
+    title: String(title).trim(),
+    period: String(period || '2026').trim(),
+    stack: Array.isArray(stack) ? stack : String(stack || 'Web').split(',').map((s) => s.trim()).filter(Boolean),
+    description: String(description).trim(),
+    url: String(url || '#').trim()
+  };
+  db.projects.push(proj);
+  writeDB(db);
+  res.status(201).json({ success: true, data: proj });
+});
+
+// Admin: Delete project
+app.delete('/api/projects/:id', requireAdmin, (req, res) => {
+  const db = readDB();
+  db.projects = db.projects.filter((p) => p.id !== req.params.id);
+  writeDB(db);
+  res.json({ success: true });
+});
+
+app.listen(PORT, () => {
+  console.log(`\n[SERVER] Portfolio Backend running at http://localhost:${PORT}`);
+  console.log(`[ADMIN]  Admin Dashboard at http://localhost:${PORT}/admin.html`);
+});
