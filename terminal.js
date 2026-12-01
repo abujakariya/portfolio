@@ -249,7 +249,11 @@ const commands = {
 <span class="term-out-line t-muted">       URL: https://abujakariya.github.io/csi/</span>
 <span class="term-out-line t-muted">       Platform for cyber operations, OSINT &amp; digital investigations.</span>
 
-<span class="term-out-line t-green">  [03] Error Bit · 2025 – 2026</span>
+<span class="term-out-line t-green">  [03] Cyber Socheton · 2026 – Present</span>
+<span class="term-out-line t-muted">       URL: https://abujakariya.github.io/cybersocheton/</span>
+<span class="term-out-line t-muted">       Self-developed Bangladesh Cyber Safety &amp; Awareness Portal built with Next.js, React, Lucide Icons &amp; custom CSS.</span>
+
+<span class="term-out-line t-green">  [04] Error Bit · 2025 – 2026</span>
 <span class="term-out-line t-muted">       URL: https://errorbit.net</span>
 <span class="term-out-line t-muted">       Front-end design &amp; web security while serving as Cyber Crime Investigator.</span>`,
 

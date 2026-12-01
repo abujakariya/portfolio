@@ -37,6 +37,19 @@
     },
     {
       "id": "proj-3",
+      "title": "Cyber Socheton",
+      "period": "2026 – Present",
+      "stack": [
+        "Next.js",
+        "React",
+        "Lucide",
+        "Cyber Safety"
+      ],
+      "description": "Self-developed Bangladesh Cyber Safety & Awareness Portal built with Next.js, React, Lucide Icons, and custom CSS — featuring cyberbullying remedies, hacking prevention, cyber law guides, and official helpline links.",
+      "url": "https://abujakariya.github.io/cybersocheton/"
+    },
+    {
+      "id": "proj-4",
       "title": "Error Bit",
       "period": "2025 – 2026",
       "stack": [
@@ -50,10 +63,32 @@
   ],
   "messages": [],
   "analytics": {
-    "views": 8,
-    "lastVisited": "2026-12-01T14:41:07.753Z"
+    "views": 10,
+    "lastVisited": "2026-12-01T17:10:00.043Z"
   },
   "visitors": [
+    {
+      "id": "vis-1796145000043-705a",
+      "ip": "127.0.0.1",
+      "device": "Windows PC",
+      "os": "Windows 10/11",
+      "browser": "Chrome",
+      "screen": "1280x720",
+      "page": "/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "visitedAt": "2026-12-01T17:10:00.043Z"
+    },
+    {
+      "id": "vis-1796144996416-81cq",
+      "ip": "127.0.0.1",
+      "device": "Windows PC",
+      "os": "Windows 10/11",
+      "browser": "Chrome",
+      "screen": "1280x720",
+      "page": "/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "visitedAt": "2026-12-01T17:09:56.416Z"
+    },
     {
       "id": "vis-1796136067754-8unv",
       "ip": "127.0.0.1",
