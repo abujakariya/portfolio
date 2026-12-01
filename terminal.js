@@ -113,6 +113,8 @@ const data = {
     { name: "Junior Cybersecurity Analyst Career Path",          org: "Cisco Networking Academy",             year: "2026-11-02 - 2026-11-12", tag: "CyberSec" },
     { name: "Cybersecurity Foundation Training Program",         org: "National Cyber Security Agency (NCSA)", year: "2026-10-15 - 2026-11-14", tag: "CyberSec" },
     { name: "Computer Fundamentals & Use of AI Tools | Batch-50",org: "National Cyber Security Agency (NCSA)", year: "2026-03-25 - 2026-04-26", tag: "IT & AI" },
+    { name: "Information Technology Fundamentals",                org: "IBM SkillsBuild",                       year: "2026-11-30",              tag: "IT Fund" },
+    { name: "Cybersecurity Fundamentals",                         org: "IBM SkillsBuild",                       year: "2026-11-30",              tag: "CyberSec" },
     { name: "Foundational Course (Basic Computer & ICT)-BATCH 10",org: "National Cyber Security Agency (NCSA)",year: "2026-02-01 - 2026-03-01", tag: "Basic ICT" },
     { name: "Advanced Cyber Security",                           org: "National Cyber Security Agency (NCSA)", year: "2025-11-06 - 2025-12-06", tag: "CyberSec" },
     { name: "AI and Cyber Security Fundamentals",                org: "National Cyber Security Agency (NCSA)", year: "2025-10-06 - 2025-12-06", tag: "AI & Sec" },

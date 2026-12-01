@@ -44,6 +44,14 @@
     .msg-body { color: var(--muted); font-size: .92rem; line-height: 1.6; margin-bottom: 14px; }
     .msg-actions { display: flex; gap: 10px; }
     .empty { color: var(--muted); font-family: var(--mono); font-size: .88rem; padding: 24px; text-align: center; background: var(--panel); border-radius: 10px; border: 1px dashed var(--border); }
+    .visitor-table-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; margin-bottom: 40px; }
+    .visitor-table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .visitor-table th, .visitor-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    .visitor-table th { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); background: rgba(56,189,248,0.06); }
+    .visitor-table tr:last-child td { border-bottom: none; }
+    .visitor-table tr:hover td { background: rgba(56,189,248,0.04); }
+    .ip-badge { font-family: var(--mono); background: rgba(56,189,248,0.12); color: var(--accent); padding: 3px 8px; border-radius: 6px; font-size: .8rem; }
+    .dev-muted { color: var(--muted); font-size: .78rem; }
     @media (max-width: 750px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
@@ -78,6 +86,15 @@
         <button class="btn" onclick="loadDashboard()">↻ Refresh</button>
       </div>
       <div id="msgList" class="msg-list"></div>
+
+      <div class="section-title">
+        <span>Visitor Logs <span id="visitorCountBadge" style="font-size:.82rem;color:var(--accent);font-family:var(--mono);font-weight:400;"></span></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="loadDashboard()">↻ Refresh</button>
+          <button class="btn btn-danger" onclick="clearVisitors()">Clear Logs</button>
+        </div>
+      </div>
+      <div id="visitorList"></div>
     </div>
   </div>
 
@@ -110,13 +127,15 @@
 
     async function loadDashboard() {
       try {
-        const [msgRes, portRes] = await Promise.all([
+        const [msgRes, portRes, visRes] = await Promise.all([
           fetch(`${API}/api/messages`, { headers: { 'x-admin-key': adminKey } }),
-          fetch(`${API}/api/portfolio`)
+          fetch(`${API}/api/portfolio`),
+          fetch(`${API}/api/visitors`, { headers: { 'x-admin-key': adminKey } })
         ]);
         if (!msgRes.ok) return false;
         const msgData = await msgRes.json();
         const portData = await portRes.json();
+        const visData = visRes.ok ? await visRes.json() : { visitors: [] };
 
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('dashView').style.display = 'block';
@@ -127,6 +146,43 @@
         document.getElementById('stMsgs').textContent = msgs.length;
         document.getElementById('stUnread').textContent = msgs.filter(m => !m.read).length;
         document.getElementById('stProjs').textContent = (portData.projects || []).length;
+
+        const visitors = visData.visitors || [];
+        const uniqueIps = new Set(visitors.map(v => v.ip)).size;
+        document.getElementById('visitorCountBadge').textContent = `(${visitors.length} logs · ${uniqueIps} unique IPs)`;
+        const vList = document.getElementById('visitorList');
+        if (!visitors.length) {
+          vList.innerHTML = '<div class="empty">No visitor logs recorded yet.</div>';
+        } else {
+          vList.innerHTML = `
+            <div class="visitor-table-wrap">
+              <table class="visitor-table">
+                <thead>
+                  <tr>
+                    <th>IP Address</th>
+                    <th>Device</th>
+                    <th>OS &amp; Browser</th>
+                    <th>Screen</th>
+                    <th>Page</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${visitors.map(v => `
+                    <tr>
+                      <td><span class="ip-badge">${esc(v.ip)}</span></td>
+                      <td><strong>${esc(v.device || 'Unknown')}</strong></td>
+                      <td>${esc(v.os || '-')} <span class="dev-muted">· ${esc(v.browser || '-')}</span></td>
+                      <td class="dev-muted">${esc(v.screen || '-')}</td>
+                      <td class="dev-muted">${esc(v.page || '/')}</td>
+                      <td class="dev-muted">${new Date(v.visitedAt).toLocaleString()}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
 
         const list = document.getElementById('msgList');
         if (!msgs.length) {
@@ -162,6 +218,11 @@
 
     async function delMsg(id) {
       await fetch(`${API}/api/messages/${id}`, { method: 'DELETE', headers: { 'x-admin-key': adminKey } });
+      loadDashboard();
+    }
+
+    async function clearVisitors() {
+      await fetch(`${API}/api/visitors`, { method: 'DELETE', headers: { 'x-admin-key': adminKey } });
       loadDashboard();
     }
 

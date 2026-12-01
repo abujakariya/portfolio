@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
+app.set('trust proxy', true);
 const PORT = process.env.PORT || 5000;
 const ADMIN_KEY = process.env.ADMIN_KEY || 'cyberjk';
 const DB_PATH = path.join(__dirname, 'database', 'db.json');
@@ -83,13 +84,102 @@ app.get('/api/portfolio', (req, res) => {
   });
 });
 
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  let ip = fwd ? String(fwd).split(',')[0].trim() : (req.headers['x-real-ip'] || req.ip || req.socket?.remoteAddress || 'Unknown');
+  ip = String(ip).replace(/^::ffff:/, '');
+  if (ip === '::1') ip = '127.0.0.1';
+  return ip;
+}
+
+function parseDeviceInfo(ua) {
+  const s = String(ua || '');
+  let os = 'Unknown OS';
+  let device = 'Desktop / Unknown';
+  let browser = 'Unknown Browser';
+
+  if (/android/i.test(s)) {
+    os = 'Android';
+    const m = s.match(/Android[^;)]*;\s*([^;)]+)/i);
+    device = m && m[1] && !/wv|build/i.test(m[1]) ? m[1].trim() : 'Android Phone';
+  } else if (/iPhone/i.test(s)) {
+    os = 'iOS';
+    device = 'iPhone';
+  } else if (/iPad/i.test(s)) {
+    os = 'iPadOS';
+    device = 'iPad';
+  } else if (/Windows NT 10\.0/i.test(s)) {
+    os = 'Windows 10/11';
+    device = 'Windows PC';
+  } else if (/Windows/i.test(s)) {
+    os = 'Windows';
+    device = 'Windows PC';
+  } else if (/Macintosh|Mac OS X/i.test(s)) {
+    os = 'macOS';
+    device = 'Mac';
+  } else if (/Linux/i.test(s)) {
+    os = 'Linux';
+    device = 'Linux PC';
+  } else if (/bot|crawler|spider|curl|wget|python/i.test(s)) {
+    os = 'Script / Bot';
+    device = 'Automated Client';
+  }
+
+  if (/Edg\//i.test(s)) browser = 'Edge';
+  else if (/OPR\/|Opera/i.test(s)) browser = 'Opera';
+  else if (/Chrome\//i.test(s) && !/Edg\//i.test(s)) browser = 'Chrome';
+  else if (/Firefox\//i.test(s)) browser = 'Firefox';
+  else if (/Safari\//i.test(s) && !/Chrome\//i.test(s)) browser = 'Safari';
+  else if (/curl/i.test(s)) browser = 'cURL';
+
+  return { device, os, browser };
+}
+
 // Track visitor
 app.post('/api/analytics/visit', (req, res) => {
   const db = readDB();
+  if (!db.analytics) db.analytics = { views: 0 };
   db.analytics.views = (db.analytics.views || 0) + 1;
   db.analytics.lastVisited = new Date().toISOString();
+
+  const ua = req.headers['user-agent'] || '';
+  const { device, os, browser } = parseDeviceInfo(ua);
+  const { page, screen } = req.body || {};
+
+  if (!Array.isArray(db.visitors)) db.visitors = [];
+  db.visitors.unshift({
+    id: 'vis-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+    ip: getClientIp(req),
+    device,
+    os,
+    browser,
+    screen: screen ? String(screen).slice(0, 30) : '-',
+    page: page ? String(page).slice(0, 100) : '/',
+    userAgent: ua.slice(0, 250),
+    visitedAt: new Date().toISOString()
+  });
+  if (db.visitors.length > 200) db.visitors = db.visitors.slice(0, 200);
+
   writeDB(db);
   res.json({ success: true, views: db.analytics.views });
+});
+
+// Admin: Get visitor logs
+app.get('/api/visitors', requireAdmin, (req, res) => {
+  const db = readDB();
+  res.json({
+    success: true,
+    visitors: db.visitors || [],
+    totalViews: db.analytics?.views || 0
+  });
+});
+
+// Admin: Clear visitor logs
+app.delete('/api/visitors', requireAdmin, (req, res) => {
+  const db = readDB();
+  db.visitors = [];
+  writeDB(db);
+  res.json({ success: true });
 });
 
 // Contact form submission

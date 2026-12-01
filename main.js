@@ -144,8 +144,15 @@ sections.forEach(s => navObs.observe(s));
 // ---- BACKEND API INTEGRATION ----
 const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:5000' : '';
 
-// Track visitor count when backend is running
-fetch(`${API_BASE}/api/analytics/visit`, { method: 'POST' }).catch(() => {});
+// Track visitor count, IP & device info when backend is running
+fetch(`${API_BASE}/api/analytics/visit`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    page: window.location.pathname || '/',
+    screen: `${window.screen.width}x${window.screen.height}`
+  })
+}).catch(() => {});
 
 // ---- CONTACT FORM (Saves to Backend DB, with offline localStorage fallback) ----
 const form = document.getElementById('contactForm');
