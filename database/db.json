@@ -50,10 +50,21 @@
   ],
   "messages": [],
   "analytics": {
-    "views": 7,
-    "lastVisited": "2026-12-01T08:52:57.764Z"
+    "views": 8,
+    "lastVisited": "2026-12-01T14:41:07.753Z"
   },
   "visitors": [
+    {
+      "id": "vis-1796136067754-8unv",
+      "ip": "127.0.0.1",
+      "device": "Windows PC",
+      "os": "Windows 10/11",
+      "browser": "Chrome",
+      "screen": "1280x720",
+      "page": "/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "visitedAt": "2026-12-01T14:41:07.754Z"
+    },
     {
       "id": "vis-1796115177764-f7z1",
       "ip": "127.0.0.1",
