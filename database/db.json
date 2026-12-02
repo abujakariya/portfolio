@@ -18,9 +18,12 @@
       "stack": [
         "HTML",
         "CSS",
-        "JS"
+        "JS",
+        "Terminal UI",
+        "Canvas",
+        "Web Audio"
       ],
-      "description": "A professional responsive portfolio website with Linux terminal emulator, skill filtering, and dark sky-blue tech aesthetic.",
+      "description": "A responsive portfolio with an interactive terminal, skill filtering, and a five-second local photo-analysis simulation with Matrix tabs, synthesized audio, and a full-screen profile reveal.",
       "url": "https://abujakariya.github.io/portfolio/"
     },
     {
@@ -63,10 +66,32 @@
   ],
   "messages": [],
   "analytics": {
-    "views": 10,
-    "lastVisited": "2026-12-01T17:10:00.043Z"
+    "views": 12,
+    "lastVisited": "2026-12-02T07:05:19.846Z"
   },
   "visitors": [
+    {
+      "id": "vis-1796195119846-5m69",
+      "ip": "127.0.0.1",
+      "device": "Windows PC",
+      "os": "Windows 10/11",
+      "browser": "Chrome",
+      "screen": "1280x720",
+      "page": "/index.html",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "visitedAt": "2026-12-02T07:05:19.846Z"
+    },
+    {
+      "id": "vis-1796195089337-z9xh",
+      "ip": "127.0.0.1",
+      "device": "Windows PC",
+      "os": "Windows 10/11",
+      "browser": "Chrome",
+      "screen": "1280x720",
+      "page": "/",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "visitedAt": "2026-12-02T07:04:49.337Z"
+    },
     {
       "id": "vis-1796145000043-705a",
       "ip": "127.0.0.1",
