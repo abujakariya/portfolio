@@ -1,10 +1,7 @@
-const tabs = [...document.querySelectorAll('.terminal-tab')];
-const terminalTabs = document.querySelector('.terminal-tabs');
-const terminalPanel = document.getElementById('terminalPanel');
-const activeTask = document.getElementById('activeTask');
-const windowState = document.getElementById('windowState');
+const scanStage = document.getElementById('scanStage');
 const progressBar = document.querySelector('.progress-track');
 const progressFill = document.getElementById('progressFill');
+const loaderPointer = document.getElementById('loaderPointer');
 const progressPercent = document.getElementById('progressPercent');
 const scanStatus = document.getElementById('scanStatus');
 const blackScreen = document.getElementById('blackScreen');
@@ -13,71 +10,74 @@ const journeyResults = document.getElementById('journeyResults');
 const startButton = document.getElementById('startButton');
 const soundToggle = document.getElementById('soundToggle');
 
-const tabScripts = [
-  [
-    '$ start("photo-analysis-demo")',
-    '> source = "local-portfolio"',
-    '> visual_sequence.run()',
-    '> biometric_lookup = false',
-    '> result = "simulation"'
-  ],
-  [
-    '$ find("portfolio-content")',
-    '> source = "local-page"',
-    '> external_lookup = false',
-    '> matches = ["skills", "projects"]',
-    '> result = "local-only"'
-  ],
-  [
-    '$ load("my-journey")',
-    '> story = read("provided-content")',
-    '> career = read("portfolio-experience")',
-    '> external_data = false',
-    '> view = "my-journey"'
-  ],
-  [
-    '$ gather("portfolio-data")',
-    '> items = ["skills", "projects", "journey"]',
-    '> history = read("local-content")',
-    '> report = build("summary")',
-    '> status = "complete"'
-  ]
-];
-
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let audioContext;
 let soundTimer;
+let scanSweepOsc;
+let scanSweepGain;
 let analysisStarted = false;
 let soundEnabled = true;
-let currentTab = 0;
-let renderVersion = 0;
 
-function playTone(frequency, duration = 0.025, volume = 0.009) {
+function playTone(frequency, duration = 0.04, volume = 0.014, type = 'sine') {
   if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
   const now = audioContext.currentTime;
-  oscillator.type = 'square';
+  oscillator.type = type;
   oscillator.frequency.setValueAtTime(frequency, now);
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(volume, now + 0.004);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.006);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
   oscillator.start(now);
-  oscillator.stop(now + duration + 0.005);
+  oscillator.stop(now + duration + 0.01);
+}
+
+function startCyberScanHum() {
+  if (!soundEnabled || !audioContext || audioContext.state !== 'running' || scanSweepOsc) return;
+  const now = audioContext.currentTime;
+  scanSweepOsc = audioContext.createOscillator();
+  scanSweepGain = audioContext.createGain();
+  scanSweepOsc.type = 'sawtooth';
+  scanSweepOsc.frequency.setValueAtTime(110, now);
+  scanSweepOsc.frequency.linearRampToValueAtTime(220, now + 5);
+  scanSweepGain.gain.setValueAtTime(0.0001, now);
+  scanSweepGain.gain.exponentialRampToValueAtTime(0.012, now + 0.3);
+  scanSweepOsc.connect(scanSweepGain);
+  scanSweepGain.connect(audioContext.destination);
+  scanSweepOsc.start(now);
+}
+
+function stopCyberScanHum() {
+  if (scanSweepOsc && audioContext) {
+    try {
+      const now = audioContext.currentTime;
+      scanSweepGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+      scanSweepOsc.stop(now + 0.18);
+    } catch {}
+  }
+  scanSweepOsc = null;
+  scanSweepGain = null;
+}
+
+function playCyberPulse(progress) {
+  if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
+  const base = 520 + (progress * 4.5);
+  playTone(base, 0.045, 0.012, 'triangle');
+  window.setTimeout(() => playTone(base * 1.25, 0.03, 0.008, 'sine'), 45);
 }
 
 function playWelcomeSound() {
   if (!soundEnabled || !audioContext || audioContext.state !== 'running') return;
-  [523, 659, 784, 1047].forEach((frequency, index) => {
-    window.setTimeout(() => playTone(frequency, 0.12, 0.018), index * 145);
+  [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
+    window.setTimeout(() => playTone(frequency, 0.18, 0.022, 'sine'), index * 130);
   });
 }
 
 async function enableSound(playIntro = true) {
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContext) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
     soundEnabled = false;
     soundToggle.textContent = 'Audio unavailable';
     soundToggle.disabled = true;
@@ -85,14 +85,14 @@ async function enableSound(playIntro = true) {
   }
 
   try {
-    audioContext = audioContext || new AudioContext();
+    audioContext = audioContext || new AudioCtx();
     await audioContext.resume();
     soundEnabled = true;
     soundToggle.textContent = 'Sound: On';
     soundToggle.setAttribute('aria-pressed', 'true');
     if (playIntro) {
-      [520, 760, 620, 880].forEach((frequency, index) => {
-        window.setTimeout(() => playTone(frequency, 0.07, 0.018), index * 115);
+      [480, 720, 960].forEach((freq, i) => {
+        window.setTimeout(() => playTone(freq, 0.06, 0.016, 'triangle'), i * 80);
       });
     }
     return true;
@@ -104,67 +104,6 @@ async function enableSound(playIntro = true) {
   }
 }
 
-function typeLine(message, delay, version) {
-  window.setTimeout(() => {
-    if (version !== renderVersion) return;
-    const line = document.createElement('p');
-    line.dataset.line = String(terminalPanel.children.length + 1).padStart(2, '0');
-    terminalPanel.appendChild(line);
-    let position = 0;
-
-    function typeNextCharacter() {
-      if (version !== renderVersion || position >= message.length) return;
-      line.textContent += message[position];
-      position += 1;
-      if (position % 12 === 0) playTone(680 + Math.random() * 260, 0.018, 0.006);
-      window.setTimeout(typeNextCharacter, prefersReducedMotion ? 0 : 5);
-    }
-
-    typeNextCharacter();
-  }, delay);
-}
-
-function selectTab(index) {
-  currentTab = index;
-  const selectedTab = tabs[index];
-  const version = ++renderVersion;
-
-  tabs.forEach((tab, tabIndex) => {
-    const selected = tabIndex === index;
-    tab.classList.toggle('active', selected);
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  });
-  terminalPanel.setAttribute('aria-labelledby', selectedTab.id);
-  activeTask.textContent = selectedTab.dataset.task;
-  windowState.textContent = analysisStarted ? 'RUNNING · DEMO' : 'READY · DEMO';
-  terminalPanel.replaceChildren();
-  tabScripts[index].forEach((message, lineIndex) => {
-    typeLine(message, lineIndex * 70, version);
-  });
-}
-
-function updateTabProgress(progress) {
-  const segment = 100 / tabs.length;
-  tabs.forEach((tab, index) => {
-    const start = index * segment;
-    const end = start + segment;
-    const tabProgress = Math.max(0, Math.min(1, (progress - start) / segment));
-    const isComplete = progress >= end;
-    const isProcessing = analysisStarted && progress >= start && progress < end;
-    let status = 'READY';
-
-    if (isComplete) status = 'DONE';
-    else if (isProcessing) status = 'RUNNING';
-    else if (analysisStarted) status = 'QUEUED';
-
-    tab.style.setProperty('--tab-progress', `${Math.round(tabProgress * 100)}%`);
-    tab.classList.toggle('is-complete', isComplete);
-    tab.classList.toggle('is-processing', isProcessing);
-    tab.querySelector('.terminal-tab-state').textContent = status;
-  });
-}
-
 function showJourney() {
   welcomeScreen.classList.add('is-leaving');
   window.setTimeout(() => {
@@ -172,60 +111,60 @@ function showJourney() {
     welcomeScreen.classList.remove('is-leaving');
     journeyResults.hidden = false;
     journeyResults.focus({ preventScroll: true });
-  }, prefersReducedMotion ? 0 : 1200);
+  }, prefersReducedMotion ? 0 : 1000);
 }
 
 function showWelcome() {
   blackScreen.hidden = true;
   welcomeScreen.hidden = false;
   playWelcomeSound();
-  window.setTimeout(showJourney, prefersReducedMotion ? 150 : 1900);
+  window.setTimeout(showJourney, prefersReducedMotion ? 150 : 2000);
 }
 
-function closeTerminal() {
+function closeLoader() {
   scanStage.hidden = true;
   scanStage.classList.remove('is-closing');
   blackScreen.hidden = false;
-  window.setTimeout(showWelcome, prefersReducedMotion ? 0 : 350);
+  window.setTimeout(showWelcome, prefersReducedMotion ? 0 : 280);
 }
 
 function finishAnalysis() {
   window.clearInterval(soundTimer);
-  scanStatus.textContent = 'SEQUENCE COMPLETE';
-  windowState.textContent = 'COMPLETE · DEMO';
+  stopCyberScanHum();
+  playTone(1046.5, 0.16, 0.02, 'triangle');
+  scanStatus.textContent = 'LOADING...';
   scanStage.classList.add('is-closing');
-  window.setTimeout(closeTerminal, prefersReducedMotion ? 0 : 1200);
+  window.setTimeout(closeLoader, prefersReducedMotion ? 0 : 900);
 }
 
 function startAnalysis() {
   if (analysisStarted) return;
   analysisStarted = true;
   startButton.hidden = true;
-  scanStatus.textContent = 'INITIALIZING';
-  terminalTabs.classList.add('is-launching');
-  window.setTimeout(() => terminalTabs.classList.remove('is-launching'), 1900);
-  if (soundEnabled) enableSound();
-  selectTab(0);
-  updateTabProgress(0);
+  scanStatus.textContent = 'LOADING...';
+
+  if (soundEnabled) {
+    enableSound(true).then((ok) => {
+      if (ok) startCyberScanHum();
+    });
+  }
 
   const startedAt = performance.now();
   const duration = 5000;
+  let currentProgress = 0;
+
   soundTimer = window.setInterval(() => {
-    playTone(420 + Math.random() * 360, 0.02, 0.004);
-  }, 520);
+    playCyberPulse(currentProgress);
+  }, 240);
 
   function updateProgress(now) {
-    const progress = Math.min(100, Math.max(0, Math.floor(((now - startedAt) / duration) * 100)));
-    progressFill.style.width = `${progress}%`;
-    progressPercent.textContent = String(progress);
-    progressBar.setAttribute('aria-valuenow', String(progress));
-    scanStatus.textContent = progress < 100 ? 'SIMULATION RUNNING' : 'SEQUENCE COMPLETE';
-    updateTabProgress(progress);
+    currentProgress = Math.min(100, Math.max(0, Math.floor(((now - startedAt) / duration) * 100)));
+    progressFill.style.width = `${currentProgress}%`;
+    loaderPointer.style.left = `${currentProgress}%`;
+    progressPercent.textContent = `${currentProgress}%`;
+    progressBar.setAttribute('aria-valuenow', String(currentProgress));
 
-    const stageIndex = Math.min(tabs.length - 1, Math.floor(progress / (100 / tabs.length)));
-    if (stageIndex !== currentTab) selectTab(stageIndex);
-
-    if (progress < 100) {
+    if (currentProgress < 100) {
       window.requestAnimationFrame(updateProgress);
       return;
     }
@@ -236,39 +175,32 @@ function startAnalysis() {
   window.requestAnimationFrame(updateProgress);
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTab(index));
-});
-
-terminalTabs.addEventListener('keydown', (event) => {
-  const selectedIndex = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-  let nextIndex = selectedIndex;
-  if (event.key === 'ArrowRight') nextIndex = (selectedIndex + 1) % tabs.length;
-  else if (event.key === 'ArrowLeft') nextIndex = (selectedIndex - 1 + tabs.length) % tabs.length;
-  else if (event.key === 'Home') nextIndex = 0;
-  else if (event.key === 'End') nextIndex = tabs.length - 1;
-  else return;
-  event.preventDefault();
-  tabs[nextIndex].focus();
-  selectTab(nextIndex);
-});
-
 soundToggle.addEventListener('click', async () => {
   if (soundEnabled) {
     soundEnabled = false;
+    stopCyberScanHum();
     if (audioContext && audioContext.state === 'running') await audioContext.suspend();
     soundToggle.textContent = 'Sound: Off';
     soundToggle.setAttribute('aria-pressed', 'false');
     return;
   }
-  await enableSound();
+  const ok = await enableSound(true);
+  if (ok && analysisStarted && !scanStage.hidden) startCyberScanHum();
 });
+
+// Unlock audio on any first interaction if browser autoplay policy suspended it
+document.addEventListener('pointerdown', () => {
+  if (soundEnabled && audioContext && audioContext.state === 'suspended') {
+    audioContext.resume().then(() => {
+      if (analysisStarted && !scanStage.hidden) startCyberScanHum();
+    }).catch(() => {});
+  }
+}, { once: true });
 
 startButton.addEventListener('click', startAnalysis);
 
 if (new URLSearchParams(window.location.search).get('run') === '1') {
   startAnalysis();
 } else {
-  scanStatus.textContent = 'READY';
   startButton.hidden = false;
 }

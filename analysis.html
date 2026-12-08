@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#020602">
+  <meta name="theme-color" content="#000000">
   <title>My Journey | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Poppins:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="analysis.css">
   <script src="analysis.js" defer></script>
 </head>
@@ -12,71 +15,32 @@
   <main class="analysis-page">
     <header class="stage-header">
       <a class="back-link" href="index.html#home">← PORTFOLIO</a>
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">⌘</span>
-        <span>PHOTO ANALYSIS <small>// SIMULATION</small></span>
-      </div>
       <div class="header-actions">
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">Sound: On</button>
-        <span class="live-status"><i></i> SIMULATION</span>
       </div>
     </header>
 
-    <section class="scan-stage" id="scanStage" aria-labelledby="stageTitle">
-      <div class="stage-title">
-        <p class="eyebrow">PHOTO ANALYSIS · 5 SECONDS</p>
-        <h1 id="stageTitle">Preparing <span>portfolio showcase</span></h1>
-        <p class="stage-note">Local visual simulation only</p>
-      </div>
-
-      <div class="terminal-interface">
-        <section class="terminal-shell">
-          <header class="window-bar">
-            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="terminal-task" id="activeTask">Analyze</span>
-            <span class="window-state" id="windowState">SIMULATION</span>
-          </header>
-          <div class="terminal-output" id="terminalPanel" role="tabpanel" aria-labelledby="analysis-tab-0" aria-live="polite" tabindex="0"></div>
-          <div class="terminal-tabs" role="tablist" aria-label="Analysis simulation steps">
-            <button class="terminal-tab active" id="analysis-tab-0" type="button" role="tab" aria-selected="true" aria-controls="terminalPanel" data-tab="0" data-task="Analyze">
-              <span class="terminal-tab-heading"><span class="terminal-tab-number">01</span><span class="terminal-tab-name">Analyze</span></span>
-              <span class="terminal-tab-state" id="tabState0">READY</span>
-              <span class="terminal-tab-progress" aria-hidden="true"><i id="tabFill0"></i></span>
-            </button>
-            <button class="terminal-tab" id="analysis-tab-1" type="button" role="tab" aria-selected="false" aria-controls="terminalPanel" tabindex="-1" data-tab="1" data-task="Find">
-              <span class="terminal-tab-heading"><span class="terminal-tab-number">02</span><span class="terminal-tab-name">Find</span></span>
-              <span class="terminal-tab-state" id="tabState1">READY</span>
-              <span class="terminal-tab-progress" aria-hidden="true"><i id="tabFill1"></i></span>
-            </button>
-            <button class="terminal-tab" id="analysis-tab-2" type="button" role="tab" aria-selected="false" aria-controls="terminalPanel" tabindex="-1" data-tab="2" data-task="Journey">
-              <span class="terminal-tab-heading"><span class="terminal-tab-number">03</span><span class="terminal-tab-name">Journey</span></span>
-              <span class="terminal-tab-state" id="tabState2">READY</span>
-              <span class="terminal-tab-progress" aria-hidden="true"><i id="tabFill2"></i></span>
-            </button>
-            <button class="terminal-tab" id="analysis-tab-3" type="button" role="tab" aria-selected="false" aria-controls="terminalPanel" tabindex="-1" data-tab="3" data-task="Gather">
-              <span class="terminal-tab-heading"><span class="terminal-tab-number">04</span><span class="terminal-tab-name">Gather</span></span>
-              <span class="terminal-tab-state" id="tabState3">READY</span>
-              <span class="terminal-tab-progress" aria-hidden="true"><i id="tabFill3"></i></span>
-            </button>
+    <section class="scan-stage" id="scanStage" aria-label="Loading sequence">
+      <div class="loader-center">
+        <div class="loader-bar-wrap">
+          <div class="loader-pointer" id="loaderPointer" aria-hidden="true"></div>
+          <div class="progress-track" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
-        </section>
-      </div>
-
-      <footer class="stage-footer">
-        <div class="progress-copy"><span id="scanStatus" role="status">READY</span><strong><span id="progressPercent">0</span>%</strong></div>
-        <div class="progress-track" role="progressbar" aria-label="Demo progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="progress-fill" id="progressFill"></div>
         </div>
-        <button class="start-button" id="startButton" type="button" hidden>Start demo</button>
-        <p class="demo-note">SIMULATION ONLY · NO IMAGE OR LOCATION LOOKUP</p>
-      </footer>
+        <div class="loader-caption">
+          <span class="loader-label" id="scanStatus" role="status">LOADING...</span>
+          <span class="loader-percent" id="progressPercent">0%</span>
+        </div>
+        <button class="start-button" id="startButton" type="button" hidden>Start Loading</button>
+      </div>
     </section>
 
     <section class="black-screen" id="blackScreen" aria-label="Transition" hidden></section>
     <section class="welcome-screen" id="welcomeScreen" role="status" aria-live="polite" hidden>
       <div class="welcome-content">
         <h2>Welcome</h2>
-        <p class="welcome-subtitle">My Journey</p>
+        <p class="welcome-subtitle">to my journey</p>
       </div>
     </section>
 
@@ -90,7 +54,7 @@
       <article class="story-card">
         <div class="story-intro">
           <p>I come from a <strong>middle-class family</strong>, where life has never been easy. My journey has been filled with struggles, hardships, disappointments, and painful experiences. I have faced many challenges, experienced setbacks, and endured moments that tested my patience, strength, and determination. Despite all the difficulties, I <strong>never gave up on my dreams</strong>. I continued my education through <strong>hard work, sacrifice, and perseverance</strong>, believing that one day my efforts would lead me somewhere meaningful. Every hardship has taught me a valuable lesson, and every setback has made me stronger. Today, I am still on my journey, working hard, learning new things, building my skills, and moving step by step toward success. I know I still have a long way to go, but I am proud of how far I have come. My past does not define my future; <strong>my determination, courage, and hard work will.</strong></p>
-          <p class="journey-next">Alongside my academic studies, I spent years developing my skills and building practical experience in IT operations, computer troubleshooting, networking, cybersecurity, cybercrime investigation, and web development. I have worked with <strong>Error Bit</strong> in cybersecurity and digital investigation, taken on responsibilities as <strong>Founder &amp; Director of Cyber Surveillance Intelligence</strong>, and gained practical IT support experience and professional <strong>MERN Stack Development training at PeopleNTech Limited</strong>. I have also continued learning through cybersecurity programs, professional certifications, and hands-on projects. Every experience, whether successful or painful, has shaped the person I am today. I may not have had an easy beginning or all the opportunities I wished for, but I have always had the determination to create my own opportunities. Today, I am still learning, growing, and moving forward with a clear vision of becoming a successful <strong>IT and Cybersecurity professional</strong>. My journey is far from over, but I believe the struggles I have overcome are preparing me for the success I am working so hard to achieve. <strong>I started with struggles, grew through experience, and I am determined to build a future defined by my hard work, courage, and achievements.</strong></p>
+          <p class="journey-next">Alongside my academic studies, I spent years developing my skills through intensive training, <strong>18+ certifications</strong>, and part-time / project-based work in IT operations, computer troubleshooting, networking, cybersecurity, and web development. I have contributed to <strong>Error Bit</strong> in cybersecurity and front-end security, founded <strong>Cyber Socheton</strong> &amp; <strong>Cyber Surveillance Intelligence</strong>, and completed professional <strong>MERN Stack Development training at PeopleNTech Limited</strong>. Every project and training program has shaped me into a dedicated fresher ready to take on real-world challenges. Today, I am actively seeking a full-time opportunity as an <strong>IT, MERN Stack, or Cybersecurity professional</strong> where I can contribute, learn, and grow. <strong>I started with struggles, grew through learning, and I am determined to build a future defined by hard work, courage, and achievements.</strong></p>
         </div>
       </article>
 

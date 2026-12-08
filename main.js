@@ -41,11 +41,11 @@
 
 // ---- TYPEWRITER ----
 const titles = [
-  "IT Professional",
-  "Junior MERN Stack Developer",
-  "Cyber Security Analyst",
-  "Cyber Crime Investigator",
-  "Ethical Hacker",
+  "Fresher IT & Cyber Security Graduate",
+  "Entry-Level MERN Stack Developer",
+  "Aspiring SOC & Cyber Security Analyst",
+  "Trained IT Support & Web Developer",
+  "Seeking Full-Time Junior Tech Role",
 ];
 let tIdx = 0, cIdx = 0, deleting = false;
 const el = document.getElementById('typewriter');
@@ -86,7 +86,7 @@ const skillObs = new IntersectionObserver((entries) => {
 skillFills.forEach(fill => skillObs.observe(fill));
 
 // ---- FADE IN SECTIONS ----
-const fadeEls = document.querySelectorAll('.section, .timeline-item, .cert-card, .cert-img-card, .skill-card, .it-card, .cyber-category');
+const fadeEls = document.querySelectorAll('.section, .timeline-item, .cert-card, .skill-card, .it-card, .cyber-category');
 const fadeObs = new IntersectionObserver((entries) => {
   entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
@@ -95,7 +95,7 @@ const fadeObs = new IntersectionObserver((entries) => {
       fadeObs.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.05, rootMargin: '60px 0px' });
 fadeEls.forEach(el => { el.classList.add('fade-in'); fadeObs.observe(el); });
 
 // ---- SKILL FILTER ----
